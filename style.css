@@ -11,6 +11,7 @@ html{
 body{
     background:#0f172a;
     color:white;
+    overflow-x:hidden;
 }
 
 nav{
@@ -19,8 +20,10 @@ nav{
     align-items:center;
     padding:20px 10%;
     background:#1e293b;
+    position:sticky;
+    top:0;
+    z-index:1000;
 }
-
 .logo{
     font-size:28px;
     font-weight:bold;
@@ -80,10 +83,11 @@ nav a:hover{
 .hero-image img{
     width:350px;
     height:350px;
-    box-shadow:0 0 25px #38bdf8;
     object-fit:cover;
     border-radius:50%;
     border:5px solid #38bdf8;
+    box-shadow:0 0 25px #38bdf8;
+    transition:0.4s;
 }
 
 .buttons{
@@ -304,4 +308,33 @@ footer{
 nav a.active{
     color:#38bdf8;
     font-weight:bold;
+}
+.hero-image img:hover{
+    transform: scale(1.05);
+    transition: 0.4s;
+}
+.project-buttons{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+}
+
+.project-buttons a{
+    text-decoration:none;
+    padding:10px 18px;
+    background:#38bdf8;
+    color:#000;
+    border-radius:8px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.project-buttons a:hover{
+    transform:scale(1.05);
+}
+
+@media(max-width:768px){
+    .project-buttons{
+        flex-direction:column;
+    }
 }
